@@ -27,7 +27,7 @@ The report was polite and short. Your task is to rewrite that one file so that e
 
 ## Part 0 - Set the scene
 
-Fork this repository, clone your fork and run `./setup.sh`. It clones Pollie, generates **random** passwords into `secrets/` and `.env` (git ignores both) and builds the production image `pollie:1` from the provided `Dockerfile`. Read the `Dockerfile` (it is the multi-stage, non-root image from the earlier lab) and then read `compose.insecure.yaml`. Count the problems. There are at least twelve.
+Fork this repository, clone your fork and run `./setup.sh` (without `sudo`). It clones Pollie, generates **random** passwords into `secrets/` and `.env` (git ignores both) and builds the production image `pollie:1` from the provided `Dockerfile`. Read the `Dockerfile` (it is the multi-stage, non-root image from the earlier lab) and then read `compose.insecure.yaml`. Count the problems. There are at least twelve.
 
 ---
 
