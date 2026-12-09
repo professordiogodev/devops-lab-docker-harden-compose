@@ -109,15 +109,18 @@ check("api can reach the database and Redis on the backend network",
 check("worker has NO route to the internet (internal network)", ex("worker", "python", "-c", py, "1.1.1.1", "443")[0] != 0)
 
 
-def host_open(p):
+def published(svc):
+    """Host ports a running service publishes (empty list = none). Asks Docker, so a Postgres or Redis already running on the student's own machine cannot confuse the check."""
+    cid = dc("ps", "-q", svc)[1].strip()
+    rc, out, _ = sh("docker", "inspect", "-f", "{{json .NetworkSettings.Ports}}", cid)
     try:
-        socket.create_connection(("127.0.0.1", p), timeout=2).close()
-        return True
-    except OSError:
-        return False
+        ports = json.loads(out) or {}
+    except ValueError:
+        return ["unknown"]
+    return [b["HostPort"] for v in ports.values() for b in (v or [])]
 
 
-check("from the host, 5432 (database) and 6379 (redis) are closed", not host_open(5432) and not host_open(6379))
+check("from the host, 5432 (database) and 6379 (redis) are closed: the db and redis containers publish no port", not published("db") and not published("redis"), "db publishes %s, redis publishes %s" % (published("db"), published("redis")))
 
 
 def get(path):
