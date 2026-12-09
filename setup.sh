@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 for c in docker git openssl; do command -v "$c" >/dev/null || { echo "MISSING: $c"; exit 1; }; done
 docker info >/dev/null 2>&1 || { echo "Docker is not running."; exit 1; }
 docker compose version >/dev/null 2>&1 || { echo "Docker Compose v2 is missing."; exit 1; }
-[ -d pollie ] || git clone -q -c advice.detachedHead=false --depth 1 --branch v0.1.1 https://github.com/professordiogodev/pollie.git pollie || { echo "could not clone pollie"; exit 1; }
+[ -d pollie ] || git clone -q -c advice.detachedHead=false --depth 1 --branch v0.1.1 https://github.com/professordiogodev/pollie.git pollie 2>/dev/null || { echo "could not clone pollie"; exit 1; }
 mkdir -p secrets
 DBP=$(openssl rand -hex 16); RDP=$(openssl rand -hex 16)
 printf '%s' "$DBP" > secrets/db_password.txt
